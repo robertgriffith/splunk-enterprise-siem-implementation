@@ -1,0 +1,9 @@
+# Title: Off-Hours Interactive or Network Logon
+# MITRE ATT&CK: T1078 (Valid Accounts)
+# Data Source: WinEventLog:Security (EventCode 4624)
+# Window: 21:00 - 06:00 local time
+
+index=wineventlog sourcetype="WinEventLog:Security" EventCode=4624
+| eval hour=strftime(_time, "%H")
+| where hour < 6 OR hour > 21
+| table _time, user, host, hour
