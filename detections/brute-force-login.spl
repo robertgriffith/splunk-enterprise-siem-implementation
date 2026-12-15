@@ -1,0 +1,8 @@
+# Title: Windows Brute-Force Authentication Detection
+# MITRE ATT&CK: T1110 (Brute Force)
+# Data Source: WinEventLog:Security (EventCode 4625)
+# Threshold: > 5 failed logons from a single source IP per target account
+
+index=wineventlog sourcetype="WinEventLog:Security" EventCode=4625
+| stats count by src_ip, user
+| where count > 5
