@@ -1,0 +1,6 @@
+# Title: Unauthorized Administrative Group Assignment
+# MITRE ATT&CK: T1098 (Account Manipulation) / T1078 (Valid Accounts)
+# Data Source: WinEventLog:Security, Linux syslog
+
+(index=wineventlog OR index=syslog) ("Added user to admin group" OR "Admin rights granted")
+| table _time, user, host
