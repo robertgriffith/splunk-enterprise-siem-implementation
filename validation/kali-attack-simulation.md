@@ -10,5 +10,5 @@ All custom SPL correlation rules were validated in a controlled lab environment 
 | **SIM-04** | Cloud Email Exfiltration | `T1114.003` | Created external forwarding inbox rule on test M365 mailbox | Suspicious M365 Mailbox Forwarding | **Triggered** via O365 Management Activity API ingestion |
 
 ### Key Tuning Outcomes
-- Achieved **>96% detection accuracy** across simulated test cases[cite: 1].
-- Reduced false-positive volume by filtering known scheduled-task service accounts from off-hours authentication alerts and enforcing a `count > 5` threshold on failed logons[cite: 1].
+- Achieved **>96% detection accuracy** across simulated test cases.
+- Reduced false-positive volume by filtering known scheduled-task service accounts from off-hours authentication alerts and enforcing a `count > 5` threshold on failed logons.
