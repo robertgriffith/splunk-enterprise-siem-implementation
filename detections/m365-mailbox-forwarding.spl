@@ -1,0 +1,7 @@
+# Title: Suspicious Microsoft 365 External Mailbox Forwarding Rule
+# MITRE ATT&CK: T1114.003 (Email Collection: Email Forwarding Rule)
+# Data Source: Microsoft 365 Unified Audit Log (Exchange)
+
+index=m365 sourcetype="o365:management:activity" Operation="New-InboxRule" OR Operation="Set-InboxRule"
+| search Parameters="*ForwardTo*" OR Parameters="*ForwardAsAttachmentTo*" OR Parameters="*RedirectTo*"
+| table _time, UserId, ClientIP, Operation, Parameters
